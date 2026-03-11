@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a0a00">
+<title>ภาษาไทย · Học Tiếng Thái</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&family=Chakra+Petch:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron:    #f4a922;
+  --gold:       #e8c84a;
+  --deep-red:   #c0392b;
+  --crimson:    #8b1a1a;
+  --ember:      #ff6b35;
+  --ochre:      #d4840a;
+  --ivory:      #fdf0d5;
+  --cream:      #f5e6c8;
+  --bg-deep:    #0d0500;
+  --bg-temple:  #1a0a00;
+  --bg-mid:     #2a1200;
+  --surface:    rgba(244,169,34,0.07);
+  --surface-2:  rgba(244,169,34,0.12);
+  --border:     rgba(244,169,34,0.15);
+  --border-hi:  rgba(244,169,34,0.32);
+  --text-1:     #fdf0d5;
+  --text-2:     #c9a86c;
+  --text-3:     #7a5a2a;
+  --radius-card:30px;
+  --radius-sm:  16px;
+  --card-max:   460px;
+  --thai-size:  clamp(52px, 13vw, 82px);
+  --mean-size:  clamp(24px, 6vw, 40px);
+  --rtgs-size:  clamp(13px, 2.8vw, 17px);
+  --font-thai:  'Noto Serif Thai', serif;
+  --font-ui:    'Chakra Petch', sans-serif;
+  --font-body:  'Sarabun', sans-serif;
+}
+@media (min-width:600px)  {
+  :root { --card-max:540px; --thai-size:clamp(68px,10vw,96px); --mean-size:clamp(28px,5vw,46px); }
+}
+@media (min-width:900px)  {
+  :root { --card-max:620px; --thai-size:92px; --mean-size:46px; }
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ height:100%; overflow:hidden; font-family:var(--font-ui); color:var(--text-1); user-select:none; -webkit-user-select:none; }
+body{ display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; min-height:100dvh; background:var(--bg-deep); position:relative; }
+
+/* ══════════════════════════════════════════════════
+   BACKGROUND — THAI TEMPLE SUNSET
+══════════════════════════════════════════════════ */
+
+/* Sky gradient animated */
+.bg-sky{
+  position:fixed; inset:0; z-index:0;
+  background: linear-gradient(
+    180deg,
+    #0d0500 0%,
+    #1a0800 12%,
+    #2d1000 25%,
+    #4a1e00 38%,
+    #7a3300 50%,
+    #a84800 62%,
+    #c96020 72%,
+    #e8882a 80%,
+    #f4a922 88%,
+    #f8c84a 94%,
+    #fce07a 100%
+  );
+  animation: skyPulse 8s ease-in-out infinite alternate;
+}
+@keyframes skyPulse{
+  0%  { filter: brightness(0.85) saturate(1.1); }
+  100%{ filter: brightness(1.05) saturate(1.25); }
+}
+
+/* Temple silhouette — drawn with CSS + SVG inline */
+.bg-temple-svg{
+  position:fixed; bottom:0; left:0; right:0; z-index:1;
+  height: 55vh;
+  pointer-events:none;
+}
+.bg-temple-svg svg{ width:100%; height:100%; }
+
+/* Horizon glow */
+.bg-horizon{
+  position:fixed; bottom:0; left:0; right:0; z-index:2;
+  height:40%;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(244,169,34,0.08) 40%,
+    rgba(200,100,20,0.18) 70%,
+    rgba(10,5,0,0.95) 100%
+  );
+  pointer-events:none;
+}
+
+/* Stars (small dots above temple) */
+.bg-stars{ position:fixed; inset:0; z-index:1; pointer-events:none; }
+.star{
+  position:absolute; border-radius:50%;
+  background:white;
+  animation: twinkle linear infinite alternate;
+}
+.star:nth-child(odd){ animation-direction:alternate-reverse; }
+@keyframes twinkle{
+  0%  { opacity:.15; transform:scale(1); }
+  100%{ opacity:.7;  transform:scale(1.4); }
+}
+
+/* ══════════════════════════════════════════════════
+   CANDLES — animated flame
+══════════════════════════════════════════════════ */
+.candles-wrap{
+  position:fixed; bottom:0; left:0; right:0; z-index:3;
+  height:120px; pointer-events:none;
+  display:flex; align-items:flex-end; justify-content:space-around;
+  padding: 0 10%;
+}
+.candle{ position:relative; display:flex; flex-direction:column; align-items:center; }
+.candle-body{
+  width:6px; height:32px;
+  background:linear-gradient(180deg,#f5e6c8,#d4b070);
+  border-radius:3px 3px 1px 1px;
+  position:relative;
+  box-shadow: 0 0 6px rgba(244,169,34,0.3);
+}
+.candle-flame{
+  width:10px; height:14px;
+  background:radial-gradient(ellipse at 50% 80%, #fff 0%, #ffe066 25%, #ff9900 55%, #c0392b 80%, transparent 100%);
+  border-radius:50% 50% 35% 35%;
+  position:absolute; top:-13px; left:50%; transform:translateX(-50%);
+  animation: flicker 0.9s ease-in-out infinite alternate;
+  filter: blur(0.3px);
+  box-shadow: 0 0 8px 3px rgba(255,153,0,0.5), 0 0 18px 6px rgba(255,100,20,0.25);
+}
+.candle:nth-child(2) .candle-flame{ animation-duration:1.1s; animation-delay:0.2s; }
+.candle:nth-child(3) .candle-flame{ animation-duration:0.7s; animation-delay:0.4s; }
+.candle:nth-child(4) .candle-flame{ animation-duration:1.3s; animation-delay:0.1s; }
+.candle:nth-child(5) .candle-flame{ animation-duration:0.85s; animation-delay:0.6s; }
+.candle:nth-child(6) .candle-flame{ animation-duration:1.05s; animation-delay:0.3s; }
+@keyframes flicker{
+  0%  { transform:translateX(-50%) scaleX(1)   scaleY(1)   rotate(-1deg); opacity:0.9; }
+  25% { transform:translateX(-52%) scaleX(0.9) scaleY(1.1) rotate(1deg);  opacity:1;   }
+  50% { transform:translateX(-48%) scaleX(1.1) scaleY(0.95) rotate(-2deg);opacity:.85; }
+  75% { transform:translateX(-50%) scaleX(0.95) scaleY(1.05) rotate(0.5deg);opacity:1; }
+  100%{ transform:translateX(-50%) scaleX(1.05) scaleY(0.9) rotate(2deg);  opacity:.9; }
+}
+.candle-glow{
+  position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  width:60px; height:60px;
+  background:radial-gradient(circle, rgba(255,160,20,0.35) 0%, transparent 70%);
+  border-radius:50%;
+  animation: glowPulse 1.2s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes glowPulse{
+  0%  { transform:translateX(-50%) scale(1);   opacity:.6; }
+  100%{ transform:translateX(-50%) scale(1.35); opacity:1; }
+}
+
+/* ══════════════════════════════════════════════════
+   FLOATING PLUMERIA (Dok Champa) FLOWERS
+══════════════════════════════════════════════════ */
+.flowers-wrap{ position:fixed; inset:0; z-index:4; pointer-events:none; overflow:hidden; }
+.flower{
+  position:absolute; top:-30px;
+  font-size: 18px;
+  opacity:0;
+  animation: flowerDrift linear infinite;
+  filter: drop-shadow(0 0 4px rgba(244,169,34,0.5));
+}
+.flower:nth-child(1) { left:5%;  animation-duration:14s; animation-delay:0s;   font-size:16px; }
+.flower:nth-child(2) { left:15%; animation-duration:19s; animation-delay:2.5s; font-size:20px; }
+.flower:nth-child(3) { left:28%; animation-duration:12s; animation-delay:6s;   font-size:14px; }
+.flower:nth-child(4) { left:42%; animation-duration:21s; animation-delay:1s;   font-size:22px; }
+.flower:nth-child(5) { left:57%; animation-duration:16s; animation-delay:8s;   font-size:15px; }
+.flower:nth-child(6) { left:70%; animation-duration:18s; animation-delay:3.5s; font-size:19px; }
+.flower:nth-child(7) { left:82%; animation-duration:13s; animation-delay:10s;  font-size:17px; }
+.flower:nth-child(8) { left:92%; animation-duration:20s; animation-delay:5s;   font-size:21px; }
+@keyframes flowerDrift{
+  0%  { transform:translateY(-20px) rotate(0deg)   translateX(0);    opacity:0; }
+  8%  { opacity:0.85; }
+  88% { opacity:0.55; }
+  100%{ transform:translateY(110vh) rotate(480deg) translateX(35px); opacity:0; }
+}
+
+/* Ambient light flicker overlay */
+.bg-flicker{
+  position:fixed; inset:0; z-index:5; pointer-events:none;
+  background:radial-gradient(ellipse 60% 40% at 50% 100%, rgba(244,169,34,0.1) 0%, transparent 70%);
+  animation: ambientFlicker 2.5s ease-in-out infinite alternate;
+}
+@keyframes ambientFlicker{
+  0%  { opacity:.5; }
+  33% { opacity:.9; }
+  66% { opacity:.6; }
+  100%{ opacity:1;  }
+}
+
+/* Lai Thai geometric pattern overlay on cards */
+.lai-pattern{
+  position:absolute; inset:0; border-radius:inherit; pointer-events:none; overflow:hidden; z-index:0;
+  opacity:.045;
+  background-image:
+    repeating-linear-gradient(45deg,  var(--saffron) 0, var(--saffron) 1px, transparent 0, transparent 50%),
+    repeating-linear-gradient(-45deg, var(--saffron) 0, var(--saffron) 1px, transparent 0, transparent 50%);
+  background-size: 20px 20px;
+}
+
+/* ══════════════════════════════════════════════════
+   HEADER
+══════════════════════════════════════════════════ */
+.header{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 20px;
+  padding-top:max(14px, env(safe-area-inset-top, 14px));
+  background:rgba(13,5,0,0.65);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+@media(min-width:600px){ .header{ padding:18px 32px; padding-top:max(18px,env(safe-area-inset-top,18px)); } }
+
+.app-brand{ display:flex; align-items:center; gap:12px; }
+.brand-icon{
+  width:42px; height:42px;
+  background:linear-gradient(135deg,rgba(244,169,34,0.25),rgba(232,200,74,0.1));
+  border:1px solid var(--border-hi);
+  border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  box-shadow:0 0 16px rgba(244,169,34,0.2);
+}
+@media(min-width:600px){ .brand-icon{ width:48px; height:48px; font-size:26px; } }
+
+.brand-text{ display:flex; flex-direction:column; }
+.brand-title{
+  font-family:var(--font-ui);
+  font-size:13px; font-weight:700;
+  color:var(--text-1); letter-spacing:0.06em; line-height:1;
+}
+.brand-sub{
+  font-size:9px; font-weight:500;
+  color:var(--text-3); letter-spacing:0.2em; text-transform:uppercase; margin-top:3px;
+}
+@media(min-width:600px){ .brand-title{font-size:15px;} .brand-sub{font-size:10px;} }
+
+.merit-badge{
+  display:flex; align-items:center; gap:5px;
+  background:rgba(244,169,34,0.12);
+  border:1px solid rgba(244,169,34,0.28);
+  border-radius:99px; padding:5px 12px;
+  font-size:11px; font-weight:600; color:var(--saffron);
+  box-shadow:0 0 10px rgba(244,169,34,0.1);
+  transition:transform .2s;
+}
+.merit-badge:active{transform:scale(.92);}
+@media(min-width:600px){.merit-badge{font-size:13px;padding:6px 14px;}}
+
+.header-right{ display:flex; align-items:center; gap:8px; }
+.icon-btn{
+  width:40px; height:40px; border-radius:12px;
+  border:1px solid var(--border-hi);
+  background:rgba(244,169,34,0.08);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1), background .2s;
+}
+.icon-btn:active{ transform:scale(.87); background:rgba(244,169,34,0.2); }
+.icon-btn svg{ width:18px; height:18px; color:var(--text-2); }
+@media(min-width:600px){ .icon-btn{width:46px;height:46px;border-radius:14px;} .icon-btn svg{width:20px;height:20px;} }
+
+/* ══════════════════════════════════════════════════
+   SCENE
+══════════════════════════════════════════════════ */
+.scene{
+  position:fixed; inset:0;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  z-index:10; padding:80px 18px 100px;
+  touch-action:pan-y;
+}
+@media(min-width:600px){ .scene{padding:96px 32px 116px;} }
+
+/* Category pills */
+.cat-pills{ display:flex; gap:6px; margin-bottom:18px; flex-wrap:wrap; justify-content:center; }
+@media(min-width:600px){ .cat-pills{gap:8px;margin-bottom:22px;} }
+.cat-pill{
+  padding:5px 12px; border-radius:99px;
+  font-size:10px; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase;
+  border:1px solid var(--border);
+  color:var(--text-3); background:rgba(13,5,0,0.5);
+  cursor:pointer;
+  transition:all .2s cubic-bezier(.34,1.56,.64,1);
+  backdrop-filter:blur(8px);
+}
+.cat-pill.active{
+  color:var(--bg-deep); border-color:transparent; transform:scale(1.05);
+  background:linear-gradient(135deg, var(--saffron), var(--gold));
+  box-shadow:0 0 16px rgba(244,169,34,0.45);
+}
+.cat-pill:active{ transform:scale(.94); }
+@media(min-width:600px){ .cat-pill{font-size:11px;padding:6px 16px;} }
+
+/* ══════════════════════════════════════════════════
+   FLIP CARD
+══════════════════════════════════════════════════ */
+.card-container{ width:100%; max-width:var(--card-max); perspective:1400px; }
+.flipcard{
+  width:100%; position:relative;
+  transform-style:preserve-3d;
+  transition:transform .72s cubic-bezier(.22,1,.36,1);
+  cursor:pointer;
+}
+.flipcard.flipped{ transform:rotateY(180deg); }
+
+.card-face{
+  width:100%; border-radius:var(--radius-card);
+  background:rgba(26,8,0,0.72);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  border:1px solid var(--border-hi);
+  box-shadow:
+    0 1px 0 rgba(244,169,34,0.18) inset,
+    0 -1px 0 rgba(0,0,0,.5) inset,
+    0 30px 90px rgba(0,0,0,.65),
+    0 0 60px rgba(244,100,20,.08),
+    0 4px 24px rgba(0,0,0,.4);
+  padding:36px 28px 32px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  min-height:min(360px,48vw);
+  position:relative; overflow:hidden;
+}
+@media(min-width:600px){ .card-face{padding:48px 44px 44px; min-height:400px;} }
+@media(min-width:900px){ .card-face{padding:56px 56px 48px; min-height:440px;} }
+
+/* Gold top sheen */
+.card-face::before{
+  content:''; position:absolute;
+  top:0; left:15%; right:15%; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(244,169,34,0.7), transparent);
+  border-radius:99px;
+}
+/* Bottom glow */
+.card-face::after{
+  content:''; position:absolute;
+  bottom:0; left:0; right:0; height:60px;
+  background:linear-gradient(0deg, rgba(244,100,20,.1), transparent);
+  border-radius:0 0 var(--radius-card) var(--radius-card);
+  pointer-events:none;
+}
+
+.card-back{ position:absolute; top:0; left:0; transform:rotateY(180deg); }
+
+/* JLPT-like badge */
+.level-badge{
+  position:absolute; top:16px; right:16px;
+  font-size:9px; font-weight:700; letter-spacing:.12em;
+  padding:3px 9px; border-radius:6px;
+  background:rgba(244,169,34,0.12);
+  border:1px solid rgba(244,169,34,0.25);
+  color:var(--saffron);
+}
+@media(min-width:600px){ .level-badge{font-size:10px;top:20px;right:20px;} }
+
+.tap-hint{
+  font-size:9px; font-weight:600;
+  letter-spacing:.2em; text-transform:uppercase;
+  color:var(--text-3); margin-bottom:22px;
+  display:flex; align-items:center; gap:8px;
+}
+.tap-hint::before,.tap-hint::after{
+  content:''; flex:1; height:1px;
+  background:linear-gradient(90deg,transparent,var(--text-3));
+  opacity:.35;
+}
+.tap-hint::after{ background:linear-gradient(90deg,var(--text-3),transparent); }
+@media(min-width:600px){ .tap-hint{font-size:10px;margin-bottom:28px;} }
+
+.thai-word{
+  font-family:var(--font-thai);
+  font-size:var(--thai-size);
+  font-weight:500; color:var(--ivory);
+  line-height:1.1; margin-bottom:18px;
+  letter-spacing:.04em; text-align:center;
+  text-shadow:
+    0 0 30px rgba(244,169,34,0.3),
+    0 2px 12px rgba(0,0,0,.5);
+  transition:text-shadow .4s;
+}
+.thai-word:hover{ text-shadow:0 0 50px rgba(244,169,34,0.55), 0 2px 20px rgba(0,0,0,.6); }
+
+.rtgs-row{
+  font-family:var(--font-body);
+  font-size:var(--rtgs-size);
+  font-weight:400; color:var(--saffron);
+  letter-spacing:.14em; margin-bottom:10px;
+  text-align:center; text-transform:uppercase;
+}
+
+.tone-row{
+  font-size:clamp(10px,2.2vw,13px);
+  color:var(--text-3); letter-spacing:.1em;
+  margin-bottom:14px; text-align:center;
+  font-style:italic;
+}
+
+.word-type-badge{
+  font-size:9px; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase;
+  color:var(--saffron);
+  background:rgba(244,169,34,0.1);
+  border:1px solid rgba(244,169,34,0.22);
+  padding:4px 12px; border-radius:99px;
+}
+@media(min-width:600px){ .word-type-badge{font-size:10px;padding:5px 14px;} }
+
+/* Back face */
+.meaning-label{
+  font-size:9px; font-weight:700;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:var(--text-3); margin-bottom:14px;
+}
+.vn-meaning{
+  font-size:var(--mean-size); font-weight:700;
+  color:var(--ivory); text-align:center;
+  margin-bottom:6px; line-height:1.15;
+}
+.vn-alt{
+  font-size:clamp(12px,2.5vw,16px); font-weight:400;
+  color:var(--text-2); text-align:center;
+  margin-bottom:22px; font-style:italic;
+}
+.ex-divider{
+  width:1px; height:24px;
+  background:linear-gradient(180deg,transparent,var(--border-hi),transparent);
+  margin-bottom:16px;
+}
+.examples-list{
+  width:100%; display:flex; flex-direction:column; gap:9px;
+  max-height:160px; overflow-y:auto; scrollbar-width:none;
+}
+.examples-list::-webkit-scrollbar{display:none;}
+@media(min-width:600px){ .examples-list{max-height:200px;gap:11px;} }
+.example-item{
+  background:rgba(244,169,34,0.05);
+  border:1px solid rgba(244,169,34,0.1);
+  border-radius:var(--radius-sm);
+  padding:10px 14px; text-align:left;
+  transition:border-color .2s,background .2s;
+}
+.example-item:hover{ border-color:rgba(244,169,34,0.25); background:rgba(244,169,34,0.09); }
+.ex-thai{
+  font-family:var(--font-thai);
+  font-size:clamp(13px,3vw,16px); font-weight:400;
+  color:var(--ivory); margin-bottom:4px;
+}
+.ex-vn{
+  font-size:clamp(11px,2.4vw,13px); color:var(--text-2);
+  font-style:italic;
+}
+@media(min-width:600px){ .example-item{padding:12px 18px;} .ex-thai{font-size:16px;} }
+
+/* ══════════════════════════════════════════════════
+   CONTROLS
+══════════════════════════════════════════════════ */
+.controls-row{
+  display:flex; align-items:center; justify-content:center;
+  gap:16px; margin-top:22px;
+}
+@media(min-width:600px){ .controls-row{gap:22px;margin-top:28px;} }
+
+.nav-btn{
+  width:50px; height:50px; border-radius:50%;
+  border:1px solid var(--border-hi);
+  background:rgba(244,169,34,0.07);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1), background .2s;
+  box-shadow:0 4px 20px rgba(0,0,0,.4);
+}
+.nav-btn:active{ transform:scale(.85); }
+.nav-btn svg{ width:20px; height:20px; color:var(--text-2); }
+@media(min-width:600px){ .nav-btn{width:58px;height:58px;} .nav-btn svg{width:22px;height:22px;} }
+
+.speaker-btn{
+  width:64px; height:64px; border-radius:50%;
+  background:linear-gradient(135deg, rgba(244,169,34,0.22), rgba(232,200,74,0.08));
+  border:1px solid rgba(244,169,34,0.38);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 0 28px rgba(244,169,34,0.15), 0 4px 24px rgba(0,0,0,.5);
+  position:relative; overflow:hidden;
+}
+.speaker-btn:active{ transform:scale(.87); }
+.speaker-btn svg{ width:26px; height:26px; color:var(--saffron); position:relative; z-index:1; }
+@media(min-width:600px){ .speaker-btn{width:72px;height:72px;} .speaker-btn svg{width:28px;height:28px;} }
+.speaker-btn.speaking::after{
+  content:''; position:absolute; inset:-6px; border-radius:50%;
+  border:2px solid var(--saffron); opacity:0;
+  animation:speakPulse .8s ease-out forwards;
+}
+@keyframes speakPulse{
+  0%  { opacity:.8; transform:scale(1); }
+  100%{ opacity:0;  transform:scale(1.6); }
+}
+
+.swipe-hint{
+  margin-top:14px; display:flex; align-items:center; gap:18px;
+  font-size:10px; font-weight:500; color:var(--text-3);
+  letter-spacing:.06em; opacity:.7;
+}
+.swipe-hint span{ display:flex; align-items:center; gap:5px; }
+
+/* Card animations */
+.card-container.slide-left .flipcard { animation:slideLeft  .42s cubic-bezier(.22,1,.36,1); }
+.card-container.slide-right .flipcard{ animation:slideRight .42s cubic-bezier(.22,1,.36,1); }
+@keyframes slideLeft{
+  0%  { transform:translateX(0)    scale(1);    opacity:1; }
+  40% { transform:translateX(-70px) scale(.91); opacity:0; }
+  41% { transform:translateX(70px)  scale(.91); opacity:0; }
+  100%{ transform:translateX(0)    scale(1);    opacity:1; }
+}
+@keyframes slideRight{
+  0%  { transform:translateX(0)    scale(1);    opacity:1; }
+  40% { transform:translateX(70px)  scale(.91); opacity:0; }
+  41% { transform:translateX(-70px) scale(.91); opacity:0; }
+  100%{ transform:translateX(0)    scale(1);    opacity:1; }
+}
+
+/* ══════════════════════════════════════════════════
+   PROGRESS BAR
+══════════════════════════════════════════════════ */
+.progress-wrap{
+  position:fixed; bottom:0; left:0; right:0; z-index:100;
+  padding:12px 20px;
+  padding-bottom:max(16px, env(safe-area-inset-bottom,16px));
+  background:rgba(13,5,0,0.75);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+}
+@media(min-width:600px){ .progress-wrap{padding:16px 32px; padding-bottom:max(20px,env(safe-area-inset-bottom,20px));} }
+.progress-meta{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.unit-label{ font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--text-3); }
+.card-counter{ font-size:12px; font-weight:500; color:var(--text-2); }
+.card-counter strong{ font-size:16px; font-weight:700; color:var(--text-1); }
+@media(min-width:600px){ .unit-label{font-size:11px;} .card-counter{font-size:14px;} .card-counter strong{font-size:18px;} }
+.progress-track{ height:4px; background:rgba(244,169,34,0.08); border-radius:99px; overflow:hidden; }
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg, var(--deep-red), var(--saffron), var(--gold));
+  border-radius:99px;
+  transition:width .55s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 0 10px rgba(244,169,34,0.45);
+}
+
+/* ══════════════════════════════════════════════════
+   SETTINGS MODAL
+══════════════════════════════════════════════════ */
+.modal-overlay{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.7);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  z-index:200;
+  display:flex; align-items:flex-end; justify-content:center;
+  opacity:0; pointer-events:none; transition:opacity .3s;
+}
+.modal-overlay.open{ opacity:1; pointer-events:all; }
+.modal-sheet{
+  width:100%; max-width:540px;
+  background:#1a0900;
+  border:1px solid var(--border-hi);
+  border-bottom:none;
+  border-radius:28px 28px 0 0;
+  padding:20px 22px;
+  padding-bottom:max(28px, env(safe-area-inset-bottom,28px));
+  box-shadow:0 -24px 90px rgba(0,0,0,.7), 0 0 40px rgba(244,100,20,.08);
+  transform:translateY(100%);
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+  max-height:85vh; overflow-y:auto; scrollbar-width:none;
+}
+.modal-sheet::-webkit-scrollbar{display:none;}
+.modal-overlay.open .modal-sheet{ transform:translateY(0); }
+@media(min-width:600px){ .modal-sheet{padding:28px 32px; padding-bottom:max(36px,env(safe-area-inset-bottom,36px));} }
+
+.modal-handle{
+  width:36px; height:3px; background:var(--border-hi);
+  border-radius:99px; margin:0 auto 22px;
+}
+.modal-title{ font-size:17px; font-weight:700; color:var(--ivory); margin-bottom:20px; }
+@media(min-width:600px){ .modal-title{font-size:20px;} }
+
+.settings-section{ margin-bottom:22px; }
+.settings-section-label{
+  font-size:9px; font-weight:700;
+  letter-spacing:.16em; text-transform:uppercase;
+  color:var(--text-3); margin-bottom:10px;
+}
+.setting-row{
+  display:flex; align-items:center;
+  justify-content:space-between;
+  padding:12px 14px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  margin-bottom:7px; gap:12px;
+}
+.setting-row-label{ font-size:13px; font-weight:500; color:var(--text-1); flex:1; }
+.setting-row-sub{ font-size:10px; color:var(--text-3); margin-top:2px; }
+@media(min-width:600px){ .setting-row{padding:14px 18px;} .setting-row-label{font-size:14px;} }
+
+.toggle{
+  width:44px; height:24px; background:rgba(255,255,255,.1);
+  border-radius:99px; position:relative; cursor:pointer;
+  transition:background .25s; flex-shrink:0;
+}
+.toggle.on{ background:var(--saffron); }
+.toggle::after{
+  content:''; position:absolute;
+  width:18px; height:18px; background:white;
+  border-radius:50%; top:3px; left:3px;
+  box-shadow:0 2px 5px rgba(0,0,0,.3);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.toggle.on::after{ transform:translateX(20px); }
+
+.setting-slider{
+  width:100px; -webkit-appearance:none;
+  height:3px; border-radius:99px;
+  background:rgba(244,169,34,.15); outline:none; cursor:pointer;
+}
+.setting-slider::-webkit-slider-thumb{
+  -webkit-appearance:none; width:18px; height:18px;
+  background:var(--saffron); border-radius:50%;
+  box-shadow:0 0 10px rgba(244,169,34,.5); cursor:pointer;
+}
+
+.unit-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:7px;
+}
+@media(min-width:400px){ .unit-grid{grid-template-columns:repeat(4,1fr);} }
+@media(min-width:600px){ .unit-grid{grid-template-columns:repeat(5,1fr);gap:9px;} }
+.unit-btn{
+  padding:11px 6px; border-radius:var(--radius-xs);
+  background:var(--surface); border:1px solid var(--border);
+  font-family:var(--font-ui); font-size:10px; font-weight:500;
+  color:var(--text-3); cursor:pointer; text-align:center;
+  transition:all .2s; line-height:1.4;
+}
+.unit-btn .unit-emoji{ font-size:14px; display:block; margin-bottom:3px; }
+.unit-btn.active{
+  background:rgba(244,169,34,0.15);
+  border-color:rgba(244,169,34,.35);
+  color:var(--saffron); font-weight:700;
+}
+.unit-btn:active{ transform:scale(.92); }
+@media(min-width:600px){ .unit-btn{font-size:11px;padding:13px 6px;} .unit-btn .unit-emoji{font-size:16px;} }
+
+.settings-btn-row{ display:flex; gap:9px; }
+.settings-action-btn{
+  flex:1; padding:12px 14px; border-radius:var(--radius-sm);
+  border:none; font-family:var(--font-ui);
+  font-size:12px; font-weight:600; cursor:pointer;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1);
+  display:flex; align-items:center; justify-content:center; gap:7px;
+}
+.settings-action-btn:active{ transform:scale(.94); }
+.btn-shuffle{
+  background:rgba(244,169,34,0.12); color:var(--saffron);
+  border:1px solid rgba(244,169,34,.25);
+}
+.btn-reset{
+  background:rgba(192,57,43,0.12); color:#e8806a;
+  border:1px solid rgba(192,57,43,.25);
+}
+@media(min-width:600px){ .settings-action-btn{padding:14px 18px;font-size:13px;} }
+
+/* Toast */
+.toast{
+  position:fixed; bottom:90px; left:50%;
+  transform:translateX(-50%) translateY(16px);
+  background:rgba(26,8,0,.95);
+  border:1px solid var(--border-hi);
+  color:var(--ivory); font-size:12px; font-weight:500;
+  padding:9px 18px; border-radius:99px;
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  opacity:0; transition:opacity .3s,transform .3s;
+  pointer-events:none; z-index:999; white-space:nowrap;
+  box-shadow:0 8px 30px rgba(0,0,0,.5);
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+@media(min-width:600px){ .toast{font-size:13px;padding:10px 22px;bottom:110px;} }
+</style>
+</head>
+<body>
+
+<!-- ── BACKGROUND ─────────────────────────────── -->
+<div class="bg-sky"></div>
+
+<!-- Temple SVG silhouette -->
+<div class="bg-temple-svg">
+<svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tempGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d0500" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#0d0500" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <!-- Ground -->
+  <rect x="0" y="360" width="1000" height="40" fill="url(#tempGrad)"/>
+  <!-- Distant trees -->
+  <ellipse cx="60"  cy="340" rx="28" ry="55" fill="#0d0500"/>
+  <ellipse cx="940" cy="335" rx="32" ry="60" fill="#0d0500"/>
+  <ellipse cx="130" cy="345" rx="22" ry="48" fill="#100602"/>
+  <ellipse cx="870" cy="342" rx="25" ry="52" fill="#100602"/>
+  <!-- Main Wat Arun-style prang (central spire) -->
+  <!-- Base platform -->
+  <rect x="370" y="330" width="260" height="30" rx="2" fill="url(#tempGrad)"/>
+  <rect x="390" y="310" width="220" height="22" rx="2" fill="#0d0500"/>
+  <rect x="415" y="295" width="170" height="18" rx="2" fill="#0d0500"/>
+  <!-- Central tower -->
+  <polygon points="500,80 550,220 530,220 540,260 460,260 470,220 450,220" fill="#0d0500"/>
+  <!-- Spire tip detail -->
+  <polygon points="500,60 506,90 494,90" fill="#0d0500"/>
+  <line x1="500" y1="45" x2="500" y2="62" stroke="#0d0500" stroke-width="3"/>
+  <!-- Tiered roofs on central -->
+  <polygon points="500,120 530,170 470,170" fill="#100602"/>
+  <polygon points="500,145 525,188 475,188" fill="#0d0500"/>
+  <!-- Decorative finials at top platform corners -->
+  <polygon points="415,295 420,270 425,295" fill="#0d0500"/>
+  <polygon points="585,295 580,270 575,295" fill="#0d0500"/>
+  <!-- Left prang (smaller) -->
+  <rect x="270" y="335" width="80" height="20" rx="1" fill="#0d0500"/>
+  <rect x="280" y="322" width="60" height="15" rx="1" fill="#0d0500"/>
+  <polygon points="310,190 330,285 290,285" fill="#0d0500"/>
+  <polygon points="310,185 314,205 306,205" fill="#0d0500"/>
+  <!-- Right prang (smaller) -->
+  <rect x="650" y="335" width="80" height="20" rx="1" fill="#0d0500"/>
+  <rect x="660" y="322" width="60" height="15" rx="1" fill="#0d0500"/>
+  <polygon points="690,190 710,285 670,285" fill="#0d0500"/>
+  <polygon points="690,185 694,205 686,205" fill="#0d0500"/>
+  <!-- Roof of main hall -->
+  <polygon points="380,295 500,240 620,295" fill="#0d0500"/>
+  <polygon points="400,295 500,252 600,295" fill="#100602"/>
+  <polygon points="420,295 500,264 580,295" fill="#0d0500"/>
+  <!-- Naga serpent decorations (simplified) -->
+  <path d="M370,330 Q360,310 340,305 Q320,300 310,310" stroke="#100602" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M630,330 Q640,310 660,305 Q680,300 690,310" stroke="#100602" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Buddha inside silhouette -->
+  <ellipse cx="500" cy="286" rx="14" ry="8" fill="#0f0400"/>
+  <rect x="496" y="268" width="8" height="20" rx="2" fill="#0f0400"/>
+  <ellipse cx="500" cy="264" rx="9" ry="9" fill="#0f0400"/>
+  <!-- Water reflection (inverted faint) -->
+  <polygon points="500,375 550,345 530,345 540,335 460,335 470,345 450,345" fill="#0d0500" opacity="0.3"/>
+</svg>
+</div>
+
+<div class="bg-stars" id="bgStars"></div>
+<div class="bg-horizon"></div>
+
+<!-- Candles -->
+<div class="candles-wrap" id="candlesWrap"></div>
+
+<!-- Floating flowers -->
+<div class="flowers-wrap">
+  <div class="flower">🌸</div>
+  <div class="flower">🌼</div>
+  <div class="flower">🌺</div>
+  <div class="flower">🌸</div>
+  <div class="flower">✿</div>
+  <div class="flower">🌼</div>
+  <div class="flower">🌸</div>
+  <div class="flower">🌺</div>
+</div>
+
+<div class="bg-flicker"></div>
+
+<!-- ── HEADER ─────────────────────────────────── -->
+<header class="header">
+  <div class="app-brand">
+    <div class="brand-icon">🏯</div>
+    <div class="brand-text">
+      <div class="brand-title">Học Tiếng Thái</div>
+      <div class="brand-sub">ภาษาไทย · Thai</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="merit-badge" id="meritBadge">🪔 <span id="meritCount">1</span></div>
+    <div class="icon-btn" id="settingsBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ── SCENE ──────────────────────────────────── -->
+<div class="scene" id="scene">
+  <!-- Category pills -->
+  <div class="cat-pills" id="catPills"></div>
+
+  <div class="card-container" id="cardContainer">
+    <div class="flipcard" id="flipcard">
+      <!-- FRONT -->
+      <div class="card-face card-front">
+        <div class="lai-pattern"></div>
+        <div class="level-badge" id="levelBadge">A1</div>
+        <div class="tap-hint">กรุณาแตะเพื่อพลิก · nhấn để lật</div>
+        <div class="thai-word" id="thaiWord">สวัสดี</div>
+        <div class="rtgs-row" id="rtgsRow">sa-wat-dee</div>
+        <div class="tone-row" id="toneRow">เสียงสามัญ · giọng bằng</div>
+        <div class="word-type-badge" id="wordType">คำทักทาย</div>
+      </div>
+      <!-- BACK -->
+      <div class="card-face card-back">
+        <div class="lai-pattern"></div>
+        <div class="meaning-label">ความหมาย · nghĩa tiếng việt</div>
+        <div class="vn-meaning" id="vnMeaning">xin chào</div>
+        <div class="vn-alt" id="vnAlt">lời chào phổ biến</div>
+        <div class="ex-divider"></div>
+        <div class="examples-list" id="examplesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-row">
+    <div class="nav-btn" id="prevBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </div>
+    <div class="speaker-btn" id="speakerBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+    </div>
+    <div class="nav-btn" id="nextBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+  </div>
+
+  <div class="swipe-hint">
+    <span>← ก่อนหน้า</span>
+    <span>ถัดไป →</span>
+  </div>
+</div>
+
+<!-- ── PROGRESS ───────────────────────────────── -->
+<div class="progress-wrap">
+  <div class="progress-meta">
+    <div class="unit-label" id="unitLabel">หมวดที่ 1</div>
+    <div class="card-counter"><strong id="currentIdx">1</strong> / <span id="totalWords">10</span></div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill" style="width:10%"></div>
+  </div>
+</div>
+
+<!-- ── SETTINGS MODAL ─────────────────────────── -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">ตั้งค่า · Cài đặt ⚙️</div>
+
+    <div class="settings-section">
+      <div class="settings-section-label">Hiển thị</div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-row-label">Câu ví dụ</div>
+          <div class="setting-row-sub">Hiển thị ví dụ khi lật thẻ</div>
+        </div>
+        <div class="toggle on" id="examplesToggle"></div>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-row-label">RTGS (phiên âm)</div>
+          <div class="setting-row-sub">Hiển thị phiên âm Latin</div>
+        </div>
+        <div class="toggle on" id="rtgsToggle"></div>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-row-label">Tự lật thẻ</div>
+          <div class="setting-row-sub">Tự động lật sau 3 giây</div>
+        </div>
+        <div class="toggle" id="autoFlipToggle"></div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-label">Âm thanh</div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-row-label">Tốc độ đọc</div>
+          <div class="setting-row-sub" id="speedLabel">Bình thường (1.0×)</div>
+        </div>
+        <input type="range" class="setting-slider" id="speedSlider" min="0.5" max="1.5" step="0.1" value="1.0">
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-label">Chọn bài học</div>
+      <div class="unit-grid" id="unitGrid"></div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-label">Thao tác</div>
+      <div class="settings-btn-row">
+        <button class="settings-action-btn btn-shuffle" id="shuffleBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+          Xáo trộn
+        </button>
+        <button class="settings-action-btn btn-reset" id="resetBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.35"/></svg>
+          Đặt lại
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── VOCABULARY DATA ──────────────────────────────────────────────────────────
+const UNITS = [
+  {
+    id:1, name:"Chào hỏi", emoji:"🙏", level:"A1",
+    words:[
+      { th:"สวัสดี",       rtgs:"sa-wat-dee",      vn:"xin chào",         alt:"lời chào mọi lúc",         type:"คำทักทาย", tone:"สามัญ · bằng",
+        ex:[{th:"สวัสดีครับ / ค่ะ",vn:"Xin chào (nam/nữ lịch sự)"},{th:"สวัสดีตอนเช้า",vn:"Chào buổi sáng"}]},
+      { th:"ขอบคุณ",       rtgs:"khob-khun",        vn:"cảm ơn",           alt:"cảm ơn chân thành",        type:"คำทักทาย", tone:"เสียงผสม · thanh hỗn hợp",
+        ex:[{th:"ขอบคุณมากครับ",vn:"Cảm ơn bạn rất nhiều"},{th:"ขอบคุณสำหรับความช่วยเหลือ",vn:"Cảm ơn vì sự giúp đỡ"}]},
+      { th:"ขอโทษ",        rtgs:"kho-thot",         vn:"xin lỗi",          alt:"xin thứ lỗi",              type:"คำทักทาย", tone:"เสียงตก · thanh xuống",
+        ex:[{th:"ขอโทษนะครับ ฉันมาสาย",vn:"Xin lỗi, tôi đến muộn"},{th:"ขอโทษที่ทำให้รอ",vn:"Xin lỗi vì đã để bạn đợi"}]},
+      { th:"ใช่",           rtgs:"chai",             vn:"đúng / phải",      alt:"xác nhận",                 type:"คำกริยา",  tone:"เสียงตรี · thanh sắc",
+        ex:[{th:"ใช่แล้ว",vn:"Đúng rồi"},{th:"ใช่ครับ ผมชื่อ ก้อง",vn:"Vâng, tôi tên là Gong"}]},
+      { th:"ไม่",           rtgs:"mai",              vn:"không",            alt:"phủ định",                 type:"คำกริยา",  tone:"เสียงตก · thanh hạ",
+        ex:[{th:"ไม่เป็นไร",vn:"Không sao"},{th:"ไม่รู้",vn:"Không biết"}]},
+      { th:"เป็นอย่างไรบ้าง", rtgs:"pen-yang-rai-bang", vn:"bạn có khỏe không?", alt:"hỏi thăm sức khỏe",  type:"ประโยค",   tone:"เสียงผสม · hỗn hợp",
+        ex:[{th:"เป็นอย่างไรบ้างครับ",vn:"Bạn có khỏe không?"},{th:"สบายดีไหม",vn:"Bạn khỏe chứ?"}]},
+      { th:"สบายดี",        rtgs:"sa-bai-dee",       vn:"khỏe / ổn",        alt:"đáp lại lời hỏi thăm",    type:"คำคุณศัพท์",tone:"เสียงสามัญ · bằng",
+        ex:[{th:"สบายดีครับ ขอบคุณ",vn:"Tôi ổn, cảm ơn"},{th:"ไม่ค่อยสบาย",vn:"Không được khỏe lắm"}]},
+      { th:"ยินดีที่ได้รู้จัก", rtgs:"yin-dee-thi-dai-ru-jak", vn:"rất vui được gặp", alt:"lời chào khi gặp lần đầu", type:"ประโยค", tone:"เสียงผสม · hỗn hợp",
+        ex:[{th:"ยินดีที่ได้รู้จักครับ",vn:"Rất vui được gặp bạn"},{th:"ยินดีต้อนรับ",vn:"Chào mừng bạn"}]},
+      { th:"ลาก่อน",        rtgs:"la-gon",           vn:"tạm biệt",         alt:"lời chào khi chia tay",   type:"คำทักทาย", tone:"เสียงตก · xuống",
+        ex:[{th:"ลาก่อนนะครับ",vn:"Tạm biệt nhé"},{th:"ไปก่อนนะ",vn:"Tôi đi trước nhé"}]},
+      { th:"แล้วพบกันใหม่", rtgs:"laew-phob-gan-mai", vn:"hẹn gặp lại",     alt:"hẹn lần sau",             type:"ประโยค",   tone:"เสียงผสม · hỗn hợp",
+        ex:[{th:"แล้วพบกันใหม่พรุ่งนี้",vn:"Hẹn gặp lại ngày mai"},{th:"เจอกันใหม่นะ",vn:"Gặp lại sau nhé"}]},
+    ]
+  },
+  {
+    id:2, name:"Số đếm", emoji:"🔢", level:"A1",
+    words:[
+      { th:"หนึ่ง",  rtgs:"nueng",  vn:"một",  alt:"số 1", type:"ตัวเลข", tone:"เสียงตรี · sắc",
+        ex:[{th:"หนึ่งบาท",vn:"Một baht"},{th:"วันที่หนึ่ง",vn:"Ngày mồng một"}]},
+      { th:"สอง",   rtgs:"song",   vn:"hai",  alt:"số 2", type:"ตัวเลข", tone:"สามัญ · bằng",
+        ex:[{th:"สองคน",vn:"Hai người"},{th:"สองวัน",vn:"Hai ngày"}]},
+      { th:"สาม",   rtgs:"sam",    vn:"ba",   alt:"số 3", type:"ตัวเลข", tone:"สามัญ · bằng",
+        ex:[{th:"สามชั่วโมง",vn:"Ba tiếng đồng hồ"},{th:"สามครั้ง",vn:"Ba lần"}]},
+      { th:"สี่",    rtgs:"si",     vn:"bốn",  alt:"số 4", type:"ตัวเลข", tone:"ตรี · sắc",
+        ex:[{th:"สี่ทุ่ม",vn:"Mười giờ tối"},{th:"สี่คน",vn:"Bốn người"}]},
+      { th:"ห้า",    rtgs:"ha",     vn:"năm",  alt:"số 5", type:"ตัวเลข", tone:"ตก · hạ",
+        ex:[{th:"ห้าบาท",vn:"Năm baht"},{th:"ห้าวัน",vn:"Năm ngày"}]},
+      { th:"หก",    rtgs:"hok",    vn:"sáu",  alt:"số 6", type:"ตัวเลข", tone:"ตก · hạ",
+        ex:[{th:"หกโมงเช้า",vn:"Sáu giờ sáng"},{th:"หกเดือน",vn:"Sáu tháng"}]},
+      { th:"เจ็ด",   rtgs:"jet",    vn:"bảy",  alt:"số 7", type:"ตัวเลข", tone:"ตก · hạ",
+        ex:[{th:"เจ็ดวัน",vn:"Bảy ngày"},{th:"เจ็ดร้อยบาท",vn:"Bảy trăm baht"}]},
+      { th:"แปด",   rtgs:"paet",   vn:"tám",  alt:"số 8", type:"ตัวเลข", tone:"ตก · hạ",
+        ex:[{th:"แปดโมง",vn:"Tám giờ"},{th:"แปดชั้น",vn:"Tám tầng"}]},
+      { th:"เก้า",   rtgs:"gao",    vn:"chín", alt:"số 9", type:"ตัวเลข", tone:"ตก · hạ",
+        ex:[{th:"เก้าบาท",vn:"Chín baht"},{th:"เก้าโมงเช้า",vn:"Chín giờ sáng"}]},
+      { th:"สิบ",   rtgs:"sip",    vn:"mười", alt:"số 10",type:"ตัวเลข", tone:"ตก · hạ",
+        ex:[{th:"สิบคน",vn:"Mười người"},{th:"สิบบาท",vn:"Mười baht"}]},
+    ]
+  },
+  {
+    id:3, name:"Màu sắc", emoji:"🎨", level:"A1",
+    words:[
+      { th:"สีแดง",   rtgs:"si-daeng",  vn:"màu đỏ",      alt:"đỏ tươi",     type:"สี", tone:"เสียงผสม",
+        ex:[{th:"ดอกกุหลาบสีแดง",vn:"Hoa hồng màu đỏ"},{th:"ไฟแดง",vn:"Đèn đỏ"}]},
+      { th:"สีน้ำเงิน", rtgs:"si-nam-ngoen", vn:"màu xanh lam", alt:"xanh đậm",  type:"สี", tone:"เสียงผสม",
+        ex:[{th:"ท้องฟ้าสีน้ำเงิน",vn:"Bầu trời xanh"},{th:"สีน้ำเงินเข้ม",vn:"Màu xanh đậm"}]},
+      { th:"สีเหลือง", rtgs:"si-lueang",  vn:"màu vàng",    alt:"vàng sáng",   type:"สี", tone:"เสียงผสม",
+        ex:[{th:"ดอกไม้สีเหลือง",vn:"Hoa màu vàng"},{th:"ผ้าสีเหลือง",vn:"Vải màu vàng"}]},
+      { th:"สีขาว",    rtgs:"si-khao",    vn:"màu trắng",   alt:"trắng tinh",  type:"สี", tone:"เสียงผสม",
+        ex:[{th:"ช้างสีขาว",vn:"Voi trắng"},{th:"เสื้อสีขาว",vn:"Áo màu trắng"}]},
+      { th:"สีดำ",     rtgs:"si-dam",     vn:"màu đen",     alt:"đen tuyền",   type:"สี", tone:"เสียงผสม",
+        ex:[{th:"แมวสีดำ",vn:"Con mèo đen"},{th:"ผมสีดำ",vn:"Tóc màu đen"}]},
+      { th:"สีเขียว",  rtgs:"si-khiao",   vn:"màu xanh lá", alt:"xanh tươi",  type:"สี", tone:"เสียงผสม",
+        ex:[{th:"ใบไม้สีเขียว",vn:"Lá cây màu xanh"},{th:"สวนสีเขียว",vn:"Vườn xanh"}]},
+      { th:"สีส้ม",    rtgs:"si-som",     vn:"màu cam",     alt:"cam tươi",    type:"สี", tone:"เสียงผสม",
+        ex:[{th:"ส้มสีส้ม",vn:"Quả cam màu cam"},{th:"พระอาทิตย์ตกสีส้ม",vn:"Mặt trời lặn màu cam"}]},
+      { th:"สีชมพู",   rtgs:"si-chom-pu", vn:"màu hồng",    alt:"hồng nhạt",   type:"สี", tone:"เสียงผสม",
+        ex:[{th:"ดอกบัวสีชมพู",vn:"Hoa sen màu hồng"},{th:"เสื้อสีชมพู",vn:"Áo màu hồng"}]},
+    ]
+  },
+  {
+    id:4, name:"Gia đình", emoji:"👨‍👩‍👧", level:"A1",
+    words:[
+      { th:"พ่อ",     rtgs:"pho",       vn:"bố / cha",       alt:"cha ruột",     type:"คำนาม", tone:"ตก · hạ",
+        ex:[{th:"พ่อทำงานที่กรุงเทพ",vn:"Bố làm việc ở Bangkok"},{th:"ฉันรักพ่อ",vn:"Con yêu bố"}]},
+      { th:"แม่",     rtgs:"mae",       vn:"mẹ",             alt:"mẹ ruột",      type:"คำนาม", tone:"ตก · hạ",
+        ex:[{th:"แม่ทำอาหารอร่อย",vn:"Mẹ nấu ăn ngon"},{th:"ฉันรักแม่",vn:"Con yêu mẹ"}]},
+      { th:"พี่ชาย",  rtgs:"phi-chai",  vn:"anh trai",       alt:"anh lớn tuổi", type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"พี่ชายฉันเป็นหมอ",vn:"Anh tôi là bác sĩ"},{th:"พี่ชายสูงมาก",vn:"Anh trai cao lắm"}]},
+      { th:"พี่สาว",  rtgs:"phi-sao",   vn:"chị gái",        alt:"chị lớn hơn",  type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"พี่สาวอยู่กรุงเทพ",vn:"Chị ở Bangkok"},{th:"พี่สาวสวยมาก",vn:"Chị gái đẹp lắm"}]},
+      { th:"น้องชาย", rtgs:"nong-chai", vn:"em trai",        alt:"em trai nhỏ",  type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"น้องชายเรียนอยู่",vn:"Em trai đang học"},{th:"น้องชายตัวเล็ก",vn:"Em trai dáng nhỏ"}]},
+      { th:"น้องสาว", rtgs:"nong-sao",  vn:"em gái",         alt:"em gái nhỏ",   type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"น้องสาวน่ารัก",vn:"Em gái dễ thương"},{th:"น้องสาวชอบเต้น",vn:"Em gái thích nhảy"}]},
+      { th:"เพื่อน",  rtgs:"phuean",    vn:"bạn bè",         alt:"bạn thân",     type:"คำนาม", tone:"สามัญ",
+        ex:[{th:"เพื่อนสนิท",vn:"Bạn thân"},{th:"ไปกับเพื่อน",vn:"Đi cùng bạn"}]},
+      { th:"ครอบครัว",rtgs:"khrob-khrua",vn:"gia đình",      alt:"cả nhà",       type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"ครอบครัวสำคัญมาก",vn:"Gia đình rất quan trọng"},{th:"ไปเที่ยวกับครอบครัว",vn:"Đi chơi với gia đình"}]},
+    ]
+  },
+  {
+    id:5, name:"Thức ăn", emoji:"🍜", level:"A1",
+    words:[
+      { th:"ข้าว",     rtgs:"khao",      vn:"cơm / gạo",    alt:"thức ăn chính", type:"คำนาม", tone:"ตก · hạ",
+        ex:[{th:"กินข้าวกันไหม",vn:"Ăn cơm chưa?"},{th:"ข้าวเหนียว",vn:"Xôi / cơm nếp"}]},
+      { th:"น้ำ",      rtgs:"nam",       vn:"nước",         alt:"nước uống",     type:"คำนาม", tone:"ตก · hạ",
+        ex:[{th:"ขอน้ำหน่อย",vn:"Cho tôi xin nước"},{th:"น้ำเย็น",vn:"Nước lạnh"}]},
+      { th:"ผัดไทย",   rtgs:"phat-thai", vn:"pad thai",     alt:"mì xào kiểu Thái", type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"ผัดไทยอร่อยมาก",vn:"Pad Thai ngon lắm"},{th:"สั่งผัดไทย",vn:"Gọi món pad thai"}]},
+      { th:"ต้มยำ",    rtgs:"tom-yam",   vn:"súp cay tom yum", alt:"súp chua cay", type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"ต้มยำกุ้ง",vn:"Tom yum tôm"},{th:"ต้มยำเผ็ดมาก",vn:"Tom yum rất cay"}]},
+      { th:"แกงเขียวหวาน",rtgs:"gaeng-khiao-wan",vn:"cà ri xanh", alt:"cari xanh Thái", type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"แกงเขียวหวานไก่",vn:"Cà ri xanh thịt gà"},{th:"อร่อยมาก",vn:"Ngon lắm"}]},
+      { th:"มะม่วง",   rtgs:"ma-muang",  vn:"xoài",         alt:"hoa quả nhiệt đới", type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"มะม่วงสุก",vn:"Xoài chín"},{th:"ข้าวเหนียวมะม่วง",vn:"Xôi xoài"}]},
+      { th:"ส้มตำ",    rtgs:"som-tam",   vn:"gỏi đu đủ",    alt:"món cay nổi tiếng", type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"ส้มตำไทย",vn:"Gỏi đu đủ Thái"},{th:"ส้มตำเผ็ดไหม",vn:"Gỏi đu đủ cay không?"}]},
+      { th:"ชา",       rtgs:"cha",       vn:"trà",          alt:"trà Thái",      type:"คำนาม", tone:"สามัญ",
+        ex:[{th:"ชาเย็น",vn:"Trà đá"},{th:"ชาไทย",vn:"Trà sữa Thái"}]},
+    ]
+  },
+  {
+    id:6, name:"Ngày & Giờ", emoji:"📅", level:"A1",
+    words:[
+      { th:"วันนี้",    rtgs:"wan-ni",     vn:"hôm nay",      alt:"ngày hôm nay", type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"วันนี้อากาศดี",vn:"Hôm nay thời tiết đẹp"},{th:"วันนี้วันอะไร",vn:"Hôm nay là ngày gì?"}]},
+      { th:"พรุ่งนี้",  rtgs:"phrueng-ni", vn:"ngày mai",     alt:"ngày tiếp theo", type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"พรุ่งนี้จะไปไหน",vn:"Ngày mai đi đâu?"},{th:"เจอกันพรุ่งนี้",vn:"Gặp nhau ngày mai"}]},
+      { th:"เมื่อวาน",  rtgs:"mua-wan",    vn:"hôm qua",      alt:"ngày hôm qua",  type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"เมื่อวานไปไหน",vn:"Hôm qua đi đâu?"},{th:"เมื่อวานเป็นวันจันทร์",vn:"Hôm qua là thứ Hai"}]},
+      { th:"ตอนนี้",    rtgs:"ton-ni",     vn:"bây giờ",      alt:"hiện tại",      type:"คำวิเศษณ์", tone:"เสียงผสม",
+        ex:[{th:"ตอนนี้กี่โมง",vn:"Bây giờ mấy giờ?"},{th:"ตอนนี้อยู่ที่ไหน",vn:"Bây giờ đang ở đâu?"}]},
+      { th:"เช้า",      rtgs:"chao",       vn:"buổi sáng",    alt:"sáng sớm",      type:"คำนาม", tone:"ตก · hạ",
+        ex:[{th:"กินข้าวเช้า",vn:"Ăn sáng"},{th:"ออกกำลังกายตอนเช้า",vn:"Tập thể dục buổi sáng"}]},
+      { th:"เย็น",      rtgs:"yen",        vn:"buổi chiều tối",alt:"xế chiều",     type:"คำนาม", tone:"สามัญ",
+        ex:[{th:"ตอนเย็นทำอะไร",vn:"Chiều nay làm gì?"},{th:"พระอาทิตย์ตกตอนเย็น",vn:"Mặt trời lặn buổi chiều"}]},
+      { th:"คืน",       rtgs:"khuen",      vn:"ban đêm",      alt:"đêm tối",       type:"คำนาม", tone:"ตก · hạ",
+        ex:[{th:"ราตรีสวัสดิ์",vn:"Chúc ngủ ngon"},{th:"ตอนคืนเย็นมาก",vn:"Ban đêm lạnh lắm"}]},
+      { th:"สัปดาห์",   rtgs:"sap-da",     vn:"tuần",         alt:"một tuần",      type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"สัปดาห์หน้า",vn:"Tuần sau"},{th:"สัปดาห์นี้",vn:"Tuần này"}]},
+    ]
+  },
+  {
+    id:7, name:"Đi lại", emoji:"🛺", level:"A2",
+    words:[
+      { th:"รถยนต์",   rtgs:"rot-yon",    vn:"xe hơi / ô tô", alt:"phương tiện",  type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"ขับรถยนต์",vn:"Lái xe hơi"},{th:"รถยนต์ติดอยู่",vn:"Xe hơi bị kẹt"}]},
+      { th:"รถตุ๊กตุ๊ก", rtgs:"rot-tuk-tuk", vn:"xe tuk tuk",  alt:"xe ba bánh Thái", type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"นั่งรถตุ๊กตุ๊กไปตลาด",vn:"Đi tuk tuk ra chợ"},{th:"รถตุ๊กตุ๊กราคาถูก",vn:"Tuk tuk giá rẻ"}]},
+      { th:"รถไฟ",     rtgs:"rot-fai",    vn:"tàu hỏa",       alt:"tàu lửa",       type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"ขึ้นรถไฟ",vn:"Lên tàu hỏa"},{th:"รถไฟออกกี่โมง",vn:"Tàu đi lúc mấy giờ?"}]},
+      { th:"สนามบิน",  rtgs:"sa-nam-bin", vn:"sân bay",       alt:"phi trường",    type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"สนามบินสุวรรณภูมิ",vn:"Sân bay Suvarnabhumi"},{th:"ไปส่งที่สนามบิน",vn:"Đưa ra sân bay"}]},
+      { th:"โรงแรม",   rtgs:"rong-raem",  vn:"khách sạn",     alt:"nơi lưu trú",   type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"จองโรงแรม",vn:"Đặt phòng khách sạn"},{th:"โรงแรมใกล้วัด",vn:"Khách sạn gần chùa"}]},
+      { th:"วัด",       rtgs:"wat",        vn:"chùa / đền",    alt:"nơi thờ cúng",  type:"คำนาม", tone:"ตก · hạ",
+        ex:[{th:"ไปวัด",vn:"Đi chùa"},{th:"วัดสวยมาก",vn:"Chùa rất đẹp"}]},
+      { th:"ตลาด",     rtgs:"ta-lat",     vn:"chợ",           alt:"nơi mua bán",   type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"ตลาดนัด",vn:"Chợ phiên / chợ trời"},{th:"ซื้อของที่ตลาด",vn:"Mua đồ ở chợ"}]},
+      { th:"ทะเล",     rtgs:"tha-le",     vn:"biển",          alt:"vùng biển",     type:"คำนาม", tone:"เสียงผสม",
+        ex:[{th:"ทะเลสวยมาก",vn:"Biển rất đẹp"},{th:"ไปเที่ยวทะเล",vn:"Đi du lịch biển"}]},
+    ]
+  },
+  {
+    id:8, name:"Cảm xúc", emoji:"💛", level:"A2",
+    words:[
+      { th:"ดีใจ",     rtgs:"dee-jai",    vn:"vui / hạnh phúc", alt:"vui lòng",    type:"คำคุณศัพท์", tone:"เสียงผสม",
+        ex:[{th:"ดีใจที่ได้พบ",vn:"Vui khi được gặp"},{th:"ดีใจมากเลย",vn:"Vui lắm"}]},
+      { th:"เสียใจ",   rtgs:"sia-jai",    vn:"buồn / tiếc",    alt:"đau lòng",     type:"คำคุณศัพท์", tone:"เสียงผสม",
+        ex:[{th:"เสียใจมาก",vn:"Tôi rất buồn"},{th:"เสียใจที่ทำไม่ได้",vn:"Tiếc vì không làm được"}]},
+      { th:"โกรธ",     rtgs:"krot",       vn:"tức giận",       alt:"giận dữ",      type:"คำคุณศัพท์", tone:"ตก · hạ",
+        ex:[{th:"ฉันโกรธมาก",vn:"Tôi rất tức giận"},{th:"อย่าโกรธนะ",vn:"Đừng giận nhé"}]},
+      { th:"กลัว",     rtgs:"glua",       vn:"sợ",             alt:"lo lắng",      type:"คำกริยา",    tone:"ตก · hạ",
+        ex:[{th:"กลัวผี",vn:"Sợ ma"},{th:"ไม่ต้องกลัว",vn:"Đừng sợ"}]},
+      { th:"รัก",      rtgs:"rak",        vn:"yêu / thương",   alt:"tình yêu",     type:"คำกริยา",    tone:"ตก · hạ",
+        ex:[{th:"รักครอบครัว",vn:"Yêu gia đình"},{th:"ฉันรักเธอ",vn:"Tôi yêu em"}]},
+      { th:"เหนื่อย",  rtgs:"nueai",      vn:"mệt",            alt:"kiệt sức",     type:"คำคุณศัพท์", tone:"ตก · hạ",
+        ex:[{th:"เหนื่อยมากวันนี้",vn:"Hôm nay mệt lắm"},{th:"ไม่เหนื่อยเลย",vn:"Không mệt chút nào"}]},
+      { th:"หิว",      rtgs:"hiw",        vn:"đói",            alt:"đói bụng",     type:"คำคุณศัพท์", tone:"สามัญ",
+        ex:[{th:"หิวข้าวมาก",vn:"Đói cơm lắm"},{th:"หิวน้ำ",vn:"Khát nước"}]},
+      { th:"สุข",      rtgs:"suk",        vn:"hạnh phúc",      alt:"an lạc",       type:"คำคุณศัพท์", tone:"ตก · hạ",
+        ex:[{th:"มีความสุข",vn:"Có hạnh phúc"},{th:"สุขสบาย",vn:"Vui vẻ thoải mái"}]},
+    ]
+  },
+];
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+const state = {
+  currentUnit:0, currentIndex:0,
+  isFlipped:false, words:[],
+  showExamples:true, showRtgs:true, autoFlip:false,
+  speechRate:1.0, merit:1, autoFlipTimer:null,
+};
+function loadState(){
+  try{
+    const s=localStorage.getItem('thai_v1');
+    if(s){const p=JSON.parse(s);
+      Object.assign(state,{
+        currentUnit:p.currentUnit??0, currentIndex:p.currentIndex??0,
+        showExamples:p.showExamples??true, showRtgs:p.showRtgs??true,
+        autoFlip:p.autoFlip??false, speechRate:p.speechRate??1.0, merit:p.merit??1,
+      });
+    }
+  }catch(e){}
+}
+function saveState(){
+  try{localStorage.setItem('thai_v1',JSON.stringify({
+    currentUnit:state.currentUnit, currentIndex:state.currentIndex,
+    showExamples:state.showExamples, showRtgs:state.showRtgs,
+    autoFlip:state.autoFlip, speechRate:state.speechRate, merit:state.merit,
+  }));}catch(e){}
+}
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function updateCard(animate=true, dir='left'){
+  const w=state.words[state.currentIndex]; if(!w)return;
+  state.isFlipped=false; clearAutoFlip();
+  document.getElementById('flipcard').classList.remove('flipped');
+  document.getElementById('thaiWord').textContent  = w.th;
+  document.getElementById('rtgsRow').textContent   = w.rtgs;
+  document.getElementById('rtgsRow').style.display = state.showRtgs?'':'none';
+  document.getElementById('toneRow').textContent   = w.tone||'';
+  document.getElementById('toneRow').style.display = w.tone?'':'none';
+  document.getElementById('wordType').textContent  = w.type||'คำ';
+  document.getElementById('levelBadge').textContent= w.level||UNITS[state.currentUnit].level||'A1';
+  document.getElementById('vnMeaning').textContent = w.vn;
+  document.getElementById('vnAlt').textContent     = w.alt||'';
+  document.getElementById('vnAlt').style.display   = w.alt?'':'none';
+  const el=document.getElementById('examplesList'); el.innerHTML='';
+  if(state.showExamples&&w.ex){
+    w.ex.forEach(ex=>{
+      const d=document.createElement('div');
+      d.className='example-item';
+      d.innerHTML=`<div class="ex-thai">${ex.th}</div><div class="ex-vn">${ex.vn}</div>`;
+      el.appendChild(d);
+    });
+  }
+  if(animate){
+    const c=document.getElementById('cardContainer');
+    c.classList.remove('slide-left','slide-right');
+    void c.offsetWidth;
+    c.classList.add(dir==='left'?'slide-left':'slide-right');
+    setTimeout(()=>c.classList.remove('slide-left','slide-right'),440);
+  }
+  if(state.autoFlip) state.autoFlipTimer=setTimeout(flipCard,3000);
+  updatePills();
+}
+function updateProgress(){
+  const u=UNITS[state.currentUnit];
+  document.getElementById('unitLabel').textContent=`${u.emoji} หมวดที่ ${u.id} — ${u.name}`;
+  document.getElementById('currentIdx').textContent=state.currentIndex+1;
+  document.getElementById('totalWords').textContent=state.words.length;
+  document.getElementById('progressFill').style.width=((state.currentIndex+1)/state.words.length*100)+'%';
+  document.getElementById('meritCount').textContent=state.merit;
+}
+function updatePills(){
+  document.querySelectorAll('.cat-pill').forEach((p,i)=>p.classList.toggle('active',i===state.currentUnit));
+}
+
+// ─── NAVIGATION ───────────────────────────────────────────────────────────────
+function nextWord(){
+  if(state.currentIndex<state.words.length-1){
+    state.currentIndex++; state.merit=Math.min(state.merit+1,999);
+    updateCard(true,'left'); updateProgress(); saveState();
+  } else showToast('🎉 จบบทเรียนแล้ว! Hoàn thành bài!');
+}
+function prevWord(){
+  if(state.currentIndex>0){
+    state.currentIndex--;
+    updateCard(true,'right'); updateProgress(); saveState();
+  } else showToast('นี่คือคำแรก · Đây là từ đầu tiên');
+}
+function flipCard(){ state.isFlipped=!state.isFlipped; document.getElementById('flipcard').classList.toggle('flipped',state.isFlipped); }
+function clearAutoFlip(){ if(state.autoFlipTimer){clearTimeout(state.autoFlipTimer);state.autoFlipTimer=null;} }
+function loadUnit(idx){
+  state.currentUnit=idx; state.currentIndex=0;
+  state.words=[...UNITS[idx].words];
+  updateCard(false); updateProgress(); saveState();
+}
+
+// ─── SPEECH ───────────────────────────────────────────────────────────────────
+function doSpeak(){
+  const w=state.words[state.currentIndex]; if(!w)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(w.th);
+  u.rate=state.speechRate;
+
+  // pick best available voice: prefer th-TH, fallback to any voice
+  const voices=window.speechSynthesis.getVoices();
+  const thVoice=voices.find(v=>v.lang==='th-TH')||voices.find(v=>v.lang.startsWith('th'))||null;
+  if(thVoice){ u.voice=thVoice; u.lang=thVoice.lang; }
+  else { u.lang='th-TH'; }
+
+  const btn=document.getElementById('speakerBtn');
+  btn.classList.add('speaking');
+  u.onend=u.onerror=()=>btn.classList.remove('speaking');
+
+  // iOS Safari needs a tiny delay after cancel()
+  setTimeout(()=>window.speechSynthesis.speak(u), 50);
+}
+
+function speakWord(){
+  if(!window.speechSynthesis){showToast('Trình duyệt không hỗ trợ TTS');return;}
+  // voices may not be loaded yet (common on mobile)
+  if(window.speechSynthesis.getVoices().length>0){
+    doSpeak();
+  } else {
+    window.speechSynthesis.onvoiceschanged=()=>{ window.speechSynthesis.onvoiceschanged=null; doSpeak(); };
+    // some browsers never fire onvoiceschanged — try anyway after 300ms
+    setTimeout(()=>{ if(window.speechSynthesis.getVoices().length===0||true) doSpeak(); },300);
+  }
+}
+
+// ─── SETTINGS ─────────────────────────────────────────────────────────────────
+function openSettings(){ document.getElementById('modalOverlay').classList.add('open'); buildUnitGrid(); }
+function closeSettings(){ document.getElementById('modalOverlay').classList.remove('open'); }
+function buildUnitGrid(){
+  const g=document.getElementById('unitGrid'); g.innerHTML='';
+  UNITS.forEach((u,i)=>{
+    const b=document.createElement('div');
+    b.className='unit-btn'+(i===state.currentUnit?' active':'');
+    b.innerHTML=`<span class="unit-emoji">${u.emoji}</span><span>${u.name}</span>`;
+    b.addEventListener('click',()=>{ loadUnit(i); closeSettings(); showToast(`${u.emoji} ${u.name}`); });
+    g.appendChild(b);
+  });
+}
+function buildCatPills(){
+  const wrap=document.getElementById('catPills'); wrap.innerHTML='';
+  UNITS.forEach((u,i)=>{
+    const p=document.createElement('div');
+    p.className='cat-pill'+(i===0?' active':'');
+    p.dataset.unit=i;
+    p.textContent=`${u.emoji} ${u.name}`;
+    p.addEventListener('click',()=>{ loadUnit(i); showToast(`${u.emoji} ${u.name}`); });
+    wrap.appendChild(p);
+  });
+}
+
+// ─── SHUFFLE / RESET ──────────────────────────────────────────────────────────
+function shuffleWords(){
+  for(let i=state.words.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.words[i],state.words[j]]=[state.words[j],state.words[i]];}
+  state.currentIndex=0; updateCard(true); updateProgress(); closeSettings(); showToast('🔀 Xáo trộn xong!');
+}
+function resetProgress(){ loadUnit(state.currentUnit); closeSettings(); showToast('↩ Đã đặt lại'); }
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2300);
+}
+
+// ─── SWIPE ────────────────────────────────────────────────────────────────────
+let tx=0,ty=0;
+const scene=document.getElementById('scene');
+scene.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+scene.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.4) dx<0?nextWord():prevWord();
+},{passive:true});
+
+// ─── EVENTS ───────────────────────────────────────────────────────────────────
+document.getElementById('flipcard').addEventListener('click',flipCard);
+document.getElementById('speakerBtn').addEventListener('click',e=>{e.stopPropagation();speakWord();});
+document.getElementById('nextBtn').addEventListener('click',nextWord);
+document.getElementById('prevBtn').addEventListener('click',prevWord);
+document.getElementById('settingsBtn').addEventListener('click',openSettings);
+document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target===document.getElementById('modalOverlay'))closeSettings();});
+document.getElementById('examplesToggle').addEventListener('click',function(){state.showExamples=!state.showExamples;this.classList.toggle('on',state.showExamples);updateCard(false);saveState();});
+document.getElementById('rtgsToggle').addEventListener('click',function(){state.showRtgs=!state.showRtgs;this.classList.toggle('on',state.showRtgs);document.getElementById('rtgsRow').style.display=state.showRtgs?'':'none';saveState();});
+document.getElementById('autoFlipToggle').addEventListener('click',function(){state.autoFlip=!state.autoFlip;this.classList.toggle('on',state.autoFlip);if(!state.autoFlip)clearAutoFlip();saveState();showToast(state.autoFlip?'⏱ Tự lật sau 3s':'⏱ Tắt tự lật');});
+document.getElementById('speedSlider').addEventListener('input',function(){state.speechRate=parseFloat(this.value);document.getElementById('speedLabel').textContent=`Tốc độ (${state.speechRate.toFixed(1)}×)`;saveState();});
+document.getElementById('shuffleBtn').addEventListener('click',shuffleWords);
+document.getElementById('resetBtn').addEventListener('click',resetProgress);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') nextWord();
+  else if(e.key==='ArrowLeft') prevWord();
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();flipCard();}
+  else if(e.key==='s'||e.key==='S') speakWord();
+});
+
+// ─── BUILD STARS ──────────────────────────────────────────────────────────────
+function buildStars(){
+  const wrap=document.getElementById('bgStars');
+  for(let i=0;i<55;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const size=Math.random()*2+0.8;
+    s.style.cssText=`
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*55}%;
+      animation-duration:${1.5+Math.random()*3}s;
+      animation-delay:${Math.random()*5}s;
+    `;
+    wrap.appendChild(s);
+  }
+}
+
+// ─── BUILD CANDLES ────────────────────────────────────────────────────────────
+function buildCandles(){
+  const wrap=document.getElementById('candlesWrap');
+  const count=window.innerWidth>600?8:6;
+  for(let i=0;i<count;i++){
+    wrap.innerHTML+=`
+    <div class="candle">
+      <div class="candle-glow"></div>
+      <div class="candle-flame"></div>
+      <div class="candle-body"></div>
+    </div>`;
+  }
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+loadState();
+state.words=[...UNITS[state.currentUnit].words];
+if(state.currentIndex>=state.words.length) state.currentIndex=0;
+
+document.getElementById('examplesToggle').classList.toggle('on',state.showExamples);
+document.getElementById('rtgsToggle').classList.toggle('on',state.showRtgs);
+document.getElementById('autoFlipToggle').classList.toggle('on',state.autoFlip);
+document.getElementById('speedSlider').value=state.speechRate;
+document.getElementById('speedLabel').textContent=`Tốc độ (${state.speechRate.toFixed(1)}×)`;
+
+buildStars();
+buildCandles();
+buildCatPills();
+updateCard(false);
+updateProgress();
+updatePills();
+
+setTimeout(()=>showToast('🙏 สวัสดี! Nhấn thẻ để lật · Vuốt để chuyển'),900);
+</script>
+</body>
+</html>
